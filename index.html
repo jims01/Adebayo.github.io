@@ -3,690 +3,235 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Adebayo Ajayi — Data Analyst / Geospatial Data Science</title>
+<title>Adebayo Ajayi | Geospatial Analyst &amp; Data Engineer</title>
+<meta name="description" content="From rock to rows. Geologist turned geospatial analyst and data engineer in Newcastle, UK.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>
-
-  :root{
-    --bg: #1B140F;
-    --panel: #241B14;
-    --panel-alt: #2A2018;
-    --line: #3D2F24;
-    --text: #F3ECE2;
-    --text-dim: #BBA997;
-    --text-faint: #7C6B5A;
-    --ochre: #C2542E;
-    --teal: #B98255;
-    --max: 880px;
-  }
-
-  *{ box-sizing: border-box; margin:0; padding:0; }
-
-  html{ scroll-behavior: smooth; }
-
-  @media (prefers-reduced-motion: reduce){
-    html{ scroll-behavior: auto; }
-    *{ animation: none !important; transition: none !important; }
-  }
-
-  body{
-    background: var(--bg);
-    color: var(--text);
-    font-family: 'IBM Plex Sans', sans-serif;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  a{ color: inherit; }
-
-  h1, h2, h3{
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 600;
-    letter-spacing: -0.01em;
-  }
-
-  .mono{
-    font-family: 'IBM Plex Mono', monospace;
-  }
-
-  .wrap{
-    max-width: var(--max);
-    margin: 0 auto;
-    padding: 0 28px;
-  }
-
-  /* ---------- NAV ---------- */
-
-  nav{
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: rgba(16,22,27,0.88);
-    backdrop-filter: blur(6px);
-    border-bottom: 1px solid var(--line);
-  }
-
-  nav .wrap{
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    height: 60px;
-  }
-
-  .nav-name{
-    font-family: 'Space Grotesk', sans-serif;
-    font-weight: 600;
-    font-size: 16px;
-  }
-
-  .nav-links{
-    display: flex;
-    gap: 28px;
-    list-style: none;
-    font-size: 14px;
-    color: var(--text-dim);
-  }
-
-  .nav-links a{
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-    padding-bottom: 2px;
-    transition: color 0.15s, border-color 0.15s;
-  }
-
-  .nav-links a:hover{
-    color: var(--text);
-    border-color: var(--ochre);
-  }
-
-  @media (max-width: 560px){
-    .nav-links{ gap: 16px; font-size: 13px; }
-  }
-
-  /* ---------- HERO ---------- */
-
-  .hero{
-    position: relative;
-    overflow: hidden;
-    padding: 96px 0 80px;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .contour-field{
-    position: absolute;
-    top: -10%;
-    right: -18%;
-    width: 620px;
-    height: 620px;
-    opacity: 0.5;
-    pointer-events: none;
-  }
-
-  .contour-field path{
-    fill: none;
-    stroke: var(--line);
-    stroke-width: 1;
-  }
-
-  .contour-field path:nth-child(3n){ stroke: #4A392C; }
-
-  @keyframes driftIn{
-    from{ opacity: 0; transform: translateY(10px); }
-    to{ opacity: 1; transform: translateY(0); }
-  }
-
-  .hero-content{
-    position: relative;
-    animation: driftIn 0.7s ease-out;
-  }
-
-  .coord-tag{
-    font-size: 12.5px;
-    color: var(--teal);
-    letter-spacing: 0.02em;
-    margin-bottom: 22px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .coord-tag::before{
-    content: "";
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--teal);
-    display: inline-block;
-  }
-
-  .hero h1{
-    font-size: clamp(34px, 6vw, 52px);
-    line-height: 1.08;
-    max-width: 11ch;
-    margin-bottom: 18px;
-  }
-
-  .hero h1 .accent{ color: var(--ochre); }
-
-  .hero p.lede{
-    font-size: 17px;
-    color: var(--text-dim);
-    max-width: 46ch;
-    margin-bottom: 34px;
-  }
-
-  .hero-links{
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-  }
-
-  .btn{
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 11px 20px;
-    border-radius: 3px;
-    font-size: 14px;
-    font-weight: 500;
-    text-decoration: none;
-    border: 1px solid var(--line);
-    transition: border-color 0.15s, background 0.15s;
-  }
-
-  .btn-primary{
-    background: var(--ochre);
-    color: #1B140F;
-    border-color: var(--ochre);
-  }
-
-  .btn-primary:hover{ background: #D6754A; }
-
-  .btn-ghost{
-    color: var(--text);
-    background: transparent;
-  }
-
-  .btn-ghost:hover{ border-color: var(--text-dim); }
-
-  /* ---------- SECTION HEADS ---------- */
-
-  section{ padding: 72px 0; border-bottom: 1px solid var(--line); }
-
-  .section-head{
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    margin-bottom: 40px;
-    gap: 20px;
-  }
-
-  .section-head h2{ font-size: 24px; }
-
-  .section-head .tally{
-    font-size: 12.5px;
-    color: var(--text-faint);
-    white-space: nowrap;
-  }
-
-  /* ---------- PROJECTS ---------- */
-
-  .project{
-    display: grid;
-    grid-template-columns: 1fr 1.5fr;
-    gap: 32px;
-    padding: 32px 28px;
-    margin: 0 -28px 4px;
-  }
-
-  .project:nth-child(odd){ background: var(--panel); }
-
-  .project-meta{
-    font-size: 12.5px;
-    color: var(--text-faint);
-  }
-
-  .project-meta .stat{
-    color: var(--teal);
-    display: block;
-    margin-top: 10px;
-    font-size: 13px;
-  }
-
-  .project h3{
-    font-size: 19px;
-    margin-bottom: 10px;
-  }
-
-  .project p{
-    color: var(--text-dim);
-    font-size: 14.5px;
-    max-width: 56ch;
-    margin-bottom: 16px;
-  }
-
-  .tags{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 14px;
-  }
-
-  .tag{
-    font-size: 11.5px;
-    color: var(--text-dim);
-    border: 1px solid var(--line);
-    border-radius: 3px;
-    padding: 3px 9px;
-  }
-
-  .project a.repo-link{
-    font-size: 13.5px;
-    color: var(--ochre);
-    text-decoration: none;
-    border-bottom: 1px solid rgba(200,135,74,0.4);
-  }
-
-  .project a.repo-link:hover{ border-color: var(--ochre); }
-
-  @media (max-width: 640px){
-    .project{ grid-template-columns: 1fr; gap: 14px; }
-  }
-
-  /* ---------- SKILLS ---------- */
-
-  .skill-groups{
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 32px;
-  }
-
-  .skill-group{
-    border-left: 2px solid var(--ochre);
-    padding-left: 16px;
-  }
-
-  .skill-group:nth-child(2){ border-left-color: var(--teal); }
-  .skill-group:nth-child(3){ border-left-color: var(--text-faint); }
-
-  .skill-group h4{
-    font-family: 'Space Grotesk', sans-serif;
-    font-size: 14px;
-    font-weight: 500;
-    margin-bottom: 10px;
-    color: var(--text-dim);
-  }
-
-  .skill-group ul{
-    list-style: none;
-    font-size: 14px;
-  }
-
-  .skill-group li{
-    padding: 3px 0;
-  }
-
-  @media (max-width: 640px){
-    .skill-groups{ grid-template-columns: 1fr; gap: 22px; }
-  }
-
-  /* ---------- ABOUT ---------- */
-
-  .about{
-    display: grid;
-    grid-template-columns: 1.3fr 1fr;
-    gap: 40px;
-  }
-
-  .about p{ color: var(--text-dim); font-size: 15px; margin-bottom: 14px; max-width: 54ch; }
-
-  .field-notes{
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 4px;
-    padding: 22px 24px;
-    font-size: 13.5px;
-    align-self: start;
-  }
-
-  .field-notes .fn-title{
-    color: var(--text-faint);
-    font-size: 11.5px;
-    margin-bottom: 14px;
-  }
-
-  .fn-row{
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    padding: 8px 0;
-    border-top: 1px solid var(--line);
-  }
-
-  .fn-row:first-of-type{ border-top: none; }
-
-  .fn-row .k{ color: var(--text-faint); }
-  .fn-row .v{ color: var(--text); text-align: right; }
-
-  @media (max-width: 640px){
-    .about{ grid-template-columns: 1fr; }
-  }
-
-  /* ---------- CONTACT / FOOTER ---------- */
-
-  footer{ padding: 64px 0 48px; }
-
-  footer h2{ font-size: 26px; max-width: 16ch; margin-bottom: 16px; }
-
-  footer p{ color: var(--text-dim); max-width: 44ch; margin-bottom: 28px; font-size: 15px; }
-
-  .contact-links{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-    margin-bottom: 20px;
-  }
-
-  .email-visible{
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 14px;
-    color: var(--text-dim);
-    cursor: pointer;
-    margin-bottom: 48px;
-    border-bottom: 1px dashed var(--line);
-    padding-bottom: 4px;
-    transition: color 0.15s, border-color 0.15s;
-  }
-
-  .email-visible:hover{
-    color: var(--teal);
-    border-color: var(--teal);
-  }
-
-  .email-visible::after{
-    content: "Click to copy";
-    font-family: 'IBM Plex Sans', sans-serif;
-    font-size: 11.5px;
-    color: var(--text-faint);
-  }
-
-  .email-visible.copied::after{
-    content: "Copied ✓";
-    color: var(--teal);
-  }
-
-  .foot-bottom{
-    display: flex;
-    justify-content: space-between;
-    color: var(--text-faint);
-    font-size: 12.5px;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
 <nav>
   <div class="wrap">
-    <div class="nav-name">Adebayo Ajayi</div>
+    <a class="brand" href="index.html"><span class="minicore"></span><span class="nm">Adebayo Ajayi</span></a>
+    <span id="navdepth" class="mono">DEPTH 000 m</span>
     <ul class="nav-links">
-      <li><a href="#work">Work</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#about">About</a></li>
+      <li><a href="#log">Log</a></li>
+      <li><a href="#cores">Cores</a></li>
+      <li><a href="#legend">Legend</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
 </nav>
+<div id="ruler" aria-hidden="true"><div class="rail"></div><div id="rmark"><i></i><span id="rdepth">000 m</span></div></div>
 
-<header class="hero">
-  <svg class="contour-field" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg">
-    <path d="M300,60 C420,60 520,160 520,280 C520,400 420,500 300,500 C180,500 80,400 80,280 C80,160 180,60 300,60 Z"/>
-    <path d="M300,100 C400,100 480,180 480,280 C480,380 400,460 300,460 C200,460 120,380 120,280 C120,180 200,100 300,100 Z"/>
-    <path d="M300,140 C380,140 440,200 440,280 C440,360 380,420 300,420 C220,420 160,360 160,280 C160,200 220,140 300,140 Z"/>
-    <path d="M300,180 C360,180 400,220 400,280 C400,340 360,380 300,380 C240,380 200,340 200,280 C200,220 240,180 300,180 Z"/>
-    <path d="M300,215 C345,215 375,245 375,280 C375,315 345,345 300,345 C255,345 225,315 225,280 C225,245 255,215 300,215 Z"/>
-    <path d="M300,245 C325,245 345,260 345,280 C345,300 325,315 300,315 C275,315 255,300 255,280 C255,260 275,245 300,245 Z"/>
-  </svg>
-
-  <div class="wrap hero-content">
-    <div class="coord-tag mono">54.9783° N, 1.6178° W — Newcastle upon Tyne, UK</div>
-    <h1>Data analyst with a <span class="accent">geospatial</span> edge</h1>
-    <p class="lede">First-class Geology graduate turned data analyst, specializing in geospatial data science — mapping and modelling problems the way the ground actually sits, not just the way a spreadsheet does.</p>
-    <div class="hero-links">
-      <a class="btn btn-primary" href="#work">See the work</a>
-      <a class="btn btn-ghost" href="assets/cv.pdf" target="_blank" rel="noopener">Download CV</a>
-      <a class="btn btn-ghost" href="https://github.com/jims01" target="_blank" rel="noopener">GitHub</a>
+<header class="hero" data-layer="Surface">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <div class="logheader mono">
+          <div class="k">HOLE ID</div><div class="v">AJ-01 &middot; PORTFOLIO</div>
+          <div class="k">LOCATION</div><div class="v">54.9783&deg; N, 1.6178&deg; W &middot; Newcastle, UK</div>
+          <div class="k">LOGGED BY</div><div class="v">Adebayo Ajayi</div>
+          <div class="k">FORMATIONS</div><div class="v">Geology &rarr; Geospatial &rarr; Data engineering</div>
+        </div>
+        <h1>From rock to <em>rows</em>.</h1>
+        <div class="role">Geospatial analyst &amp; data engineer</div>
+        <p class="lede">I trained as a geologist and now build spatial data products: analyses that answer real questions about health and environmental risk, and the pipelines that keep those answers reliable.</p>
+        <div class="cta">
+          <a class="btn primary" href="#cores">Pull the cores</a>
+          <a class="btn" href="assets/cv.pdf" target="_blank" rel="noopener">Download CV</a>
+          <a class="btn" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <div class="corestack">
+        <div class="tube">
+          <div class="rock" style="--l:var(--l-soil);--i:0"></div>
+          <div class="rock" style="--l:var(--l-sand);--i:1"></div>
+          <div class="rock" style="--l:var(--l-shale);--i:2"></div>
+          <div class="rock" style="--l:var(--l-lime);--i:3"></div>
+          <div class="rock" style="--l:var(--l-ign);--i:4"></div>
+        </div>
+        <div class="lbls">
+          <div class="lbl" style="--i:0"><div><b>Python &middot; SQL &middot; Pandas</b>Everyday analysis</div></div>
+          <div class="lbl" style="--i:1"><div><b>GeoPandas &middot; QGIS &middot; PostGIS</b>Spatial analysis</div></div>
+          <div class="lbl" style="--i:2"><div><b>Airflow &middot; SCD Type 2</b>Pipelines</div></div>
+          <div class="lbl" style="--i:3"><div><b>Docker &middot; CI/CD &middot; AWS S3</b>Shipping it</div></div>
+          <div class="lbl" style="--i:4"><div><b>BSc Geology</b>The bedrock</div></div>
+        </div>
+        <div class="note hand">it all started down here</div>
+      </div>
+    </div>
+    <div class="summary rv">
+      <div class="sum"><small>Surgeries logged</small><b>33</b><span>across Newcastle</span></div>
+      <div class="sum"><small>Core samples</small><b>4</b><span>full case studies</span></div>
+      <div class="sum"><small>Pipeline</small><b>1</b><span>containerised, with CI/CD</span></div>
+      <div class="sum"><small>Degree</small><b>1st</b><span>BSc Geology &amp; Mineral Science</span></div>
     </div>
   </div>
 </header>
 
-<section id="work">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Selected work</h2>
-      <div class="tally mono">7 of 10 projects</div>
+<section id="log" class="layer soil" data-layer="Topsoil &middot; About">
+  <div class="wrap about rv">
+    <div>
+      <div class="tag">Log 01 &middot; Topsoil</div>
+      <h2 class="title">Where the ground meets the data</h2>
+      <p>I hold a <strong>First Class BSc in Geology &amp; Mineral Science</strong> and did a <strong>GIS internship at StrongFoot Geophysical Services</strong>. Geology taught me to reason spatially, and to be honest about what the evidence can and can't support.</p>
+      <p>I now apply that to <strong>geospatial data science and data engineering</strong>: which wards are underserved by GP surgeries, which communities sit inside flood zones, and the dependable pipelines behind those answers.</p>
+      <p>I'm <strong>CompTIA Data+ certified</strong> and I learn by building. Every project here has its code on GitHub and a written case study.</p>
+    </div>
+    <div class="notebook">
+      <h4>Field notes</h4>
+      <ul>
+        <li>BSc Geology &amp; Mineral Science, 1st</li>
+        <li>Kwara State University, 2016&ndash;2020</li>
+        <li>CompTIA Data+</li>
+        <li>GIS internship, StrongFoot</li>
+        <li>GIS coursework, UC Davis</li>
+        <li>Based in Newcastle, UK</li>
+      </ul>
+      <span class="sig">&mdash; A. Ajayi</span>
     </div>
   </div>
+</section>
 
-  <div class="project">
-  <div class="project-meta mono">
-    DATA ENGINEERING · PIPELINE
-    <span class="stat">5-task Airflow DAG · CI/CD · AWS S3</span>
-  </div>
-  <div>
-    <h3>GP Accessibility Data Pipeline - Orchestrated ETL</h3>
-    <p>Rebuilt the Newcastle healthcare accessibility analysis as a fully orchestrated, production style data pipeline: a 5-task Apache Airflow DAG with a Type 2 slowly changing dimension, containerized with Docker, tested and published via a GitHub Actions CI/CD workflow, and reading source data from a private AWS S3 bucket secured with a least-privilege IAM policy. Diagnosed and fixed a non-idempotent load bug that had been silently inflating GP counts over 100x.</p>
-    <div class="tags">
-      <span class="tag">Apache Airflow</span>
-      <span class="tag">Docker</span>
-      <span class="tag">AWS S3</span>
-      <span class="tag">GitHub Actions</span>
-      <span class="tag">PostGIS</span>
+<section id="cores" class="layer sand" data-layer="Sandstone &middot; Projects">
+  <div class="wrap">
+    <div class="tag">Log 02 &middot; Core samples</div>
+    <h2 class="title">Four cores, pulled and logged</h2>
+    <p class="intro">Each sample has an assay table of the facts that matter and a full case study: the question, the data, the method and the result.</p>
+
+    <article class="sample rv">
+      <div class="coretag"><span class="id mono">S-01</span><div class="core" style="--l:var(--l-sand)"></div><span class="lith mono">Sandstone</span></div>
+      <div>
+        <div class="kick">Geospatial analysis &middot; Public health</div>
+        <h3>Healthcare Accessibility by Ward, Newcastle</h3>
+        <p>Which Newcastle wards have the weakest access to GP surgeries relative to the people who live there? I combined OpenStreetMap, ONS boundaries and Census 2021 population to find out.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">GeoPandas</span><span class="chip">osmnx</span><span class="chip">QGIS</span><span class="chip">PostGIS</span></div>
+        <div class="links"><a href="gp-accessibility.html">Read the core report &rarr;</a><a href="https://github.com/jims01/Healthcare-Accessibility" target="_blank" rel="noopener">Code &rarr;</a></div>
+      </div>
+      <table class="assay mono"><caption>ASSAY RESULTS &middot; S-01</caption><tr><th>Area</th><td>Newcastle upon Tyne</td></tr><tr><th>Surgeries</th><td>33 GP locations</td></tr><tr><th>Metric</th><td>GPs per 10,000 residents</td></tr><tr><th>Finding</th><td>Benwell &amp; Scotswood lowest</td></tr></table>
+    </article>
+
+    <article class="sample rv">
+      <div class="coretag"><span class="id mono">S-02</span><div class="core" style="--l:var(--l-sand)"></div><span class="lith mono">Sandstone</span></div>
+      <div>
+        <div class="kick">Interactive dashboard &middot; Streamlit</div>
+        <h3>Newcastle GP Accessibility Dashboard</h3>
+        <p>The same analysis, turned into a live tool: pick a ward, see its KPIs, and watch it highlight on the map.</p>
+        <div class="chips"><span class="chip">Streamlit</span><span class="chip">folium</span><span class="chip">GeoPandas</span><span class="chip">Python</span></div>
+        <div class="links"><a href="gp-dashboard.html">Read the core report &rarr;</a><a href="https://newcastlegpdashboard-hrw7vvyvfqvulpuzicwups.streamlit.app" target="_blank" rel="noopener">Live app &rarr;</a><a href="https://github.com/jims01/newcastle_gp_dashboard" target="_blank" rel="noopener">Code &rarr;</a></div>
+      </div>
+      <table class="assay mono"><caption>ASSAY RESULTS &middot; S-02</caption><tr><th>Type</th><td>Deployed web app</td></tr><tr><th>Hosting</th><td>Streamlit Community Cloud</td></tr><tr><th>Interaction</th><td>Ward dropdown + live map</td></tr><tr><th>Built on</th><td>S-01 analysis</td></tr></table>
+    </article>
+
+    <article class="sample rv">
+      <div class="coretag"><span class="id mono">S-03</span><div class="core" style="--l:var(--l-shale)"></div><span class="lith mono">Shale</span></div>
+      <div>
+        <div class="kick">Geospatial analysis &middot; Environmental risk</div>
+        <h3>Flood Risk Exposure by Ward</h3>
+        <p>Overlaying Environment Agency flood zones on ward boundaries and population to see which communities carry the most exposure.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">GeoPandas</span><span class="chip">Spatial overlay</span><span class="chip">EA open data</span></div>
+        <div class="links"><a href="flood-risk.html">Read the core report &rarr;</a><a href="https://github.com/jims01/Flood-Risk-Analysis" target="_blank" rel="noopener">Code &rarr;</a></div>
+      </div>
+      <table class="assay mono"><caption>ASSAY RESULTS &middot; S-03</caption><tr><th>Hazard data</th><td>EA Flood Zones 2 &amp; 3</td></tr><tr><th>Unit</th><td>Ward</td></tr><tr><th>Outputs</th><td>3 risk metrics per ward</td></tr><tr><th>Method</th><td>Spatial overlay</td></tr></table>
+    </article>
+
+    <article class="sample rv">
+      <div class="coretag"><span class="id mono">S-04</span><div class="core" style="--l:var(--l-lime)"></div><span class="lith mono">Limestone</span></div>
+      <div>
+        <div class="kick">Data engineering &middot; Pipeline</div>
+        <h3>GP Accessibility Pipeline: Airflow, Docker, CI/CD</h3>
+        <p>The analysis rebuilt as production-style infrastructure: orchestrated, historised, containerised, tested on every push, and reading from cloud storage.</p>
+        <div class="chips"><span class="chip">Airflow</span><span class="chip">PostGIS</span><span class="chip">SCD Type 2</span><span class="chip">Docker</span><span class="chip">GitHub Actions</span><span class="chip">AWS S3</span></div>
+        <div class="links"><a href="airflow-pipeline.html">Read the core report &rarr;</a><a href="https://github.com/jims01/Gp_accessibility_Airflow" target="_blank" rel="noopener">Code &rarr;</a></div>
+      </div>
+      <table class="assay mono"><caption>ASSAY RESULTS &middot; S-04</caption><tr><th>Orchestration</th><td>Apache Airflow DAGs</td></tr><tr><th>Modelling</th><td>SCD Type 2 dimensions</td></tr><tr><th>Packaging</th><td>Docker + docker-compose</td></tr><tr><th>Automation</th><td>GitHub Actions &rarr; GHCR</td></tr></table>
+    </article>
+
+    <div class="float rv">
+      <h3>Surface float</h3>
+      <p>Earlier samples picked up along the way.</p>
+<a class="frow" href="https://github.com/jims01/Wildfire-Impacted-Areas-in-CA-2012-2022-" target="_blank" rel="noopener"><span class="sw" style="--l:var(--l-sand)"></span><div><h4>Wildfire-Impacted Areas, California</h4><p>Spatial analysis of wildfire impact 2012&ndash;2022 in ArcGIS Pro, from UC Davis GIS coursework.</p></div><span class="t">ArcGIS Pro</span></a>
+<a class="frow" href="https://github.com/jims01/Staff-Analysis-2020-2023-" target="_blank" rel="noopener"><span class="sw" style="--l:var(--l-shale)"></span><div><h4>Global Layoffs: Cleaning and Analysis</h4><p>Deduplication, standardisation and null handling in SQL, then DAX measures in Power BI.</p></div><span class="t">SQL &middot; Power BI</span></a>
+<a class="frow" href="https://github.com/jims01/Data-Professionals-Survey" target="_blank" rel="noopener"><span class="sw" style="--l:var(--l-lime)"></span><div><h4>Data Professionals Survey</h4><p>Excel dashboard built from pivot tables and charts on a data professionals survey.</p></div><span class="t">Excel</span></a>
+<a class="frow" href="https://github.com/jims01/Webscrapping-with-python" target="_blank" rel="noopener"><span class="sw" style="--l:var(--l-soil)"></span><div><h4>Web scraping with Python</h4><p>Collecting data from web pages with BeautifulSoup.</p></div><span class="t">Python</span></a>
     </div>
-    <a class="repo-link" href="https://github.com/jims01/Gp_accessibility_Airflow" target="_blank" rel="noopener">View repository →</a>
   </div>
+</section>
+
+<section id="legend" class="layer shale" data-layer="Shale &middot; Toolkit">
+  <div class="wrap rv">
+    <div class="tag">Log 03 &middot; Legend</div>
+    <h2 class="title">Reading the toolkit</h2>
+    <div class="legend">
+      <div class="legend-head"><span>LEGEND &middot; TOOLKIT</span><span class="scale"><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+      <div class="lgrid">
+        <div class="lg"><span class="sw" style="--l:var(--l-sand)"></span><div><h3>Geospatial analysis</h3><div class="sub">Mapping and spatial methods</div>
+          <div class="chips"><span class="chip">GeoPandas</span><span class="chip">osmnx</span><span class="chip">QGIS</span><span class="chip">ArcGIS Pro</span><span class="chip">PostGIS</span><span class="chip">folium</span><span class="chip">Buffers &amp; overlays</span><span class="chip">CRS handling</span></div></div></div>
+        <div class="lg"><span class="sw" style="--l:var(--l-shale)"></span><div><h3>Data engineering</h3><div class="sub">Reliable, repeatable pipelines</div>
+          <div class="chips"><span class="chip">Python ETL</span><span class="chip">Apache Airflow</span><span class="chip">SCD Type 2</span><span class="chip">Idempotent loads</span><span class="chip">PostgreSQL</span><span class="chip">Supabase</span></div></div></div>
+        <div class="lg"><span class="sw" style="--l:var(--l-lime)"></span><div><h3>Cloud &amp; DevOps</h3><div class="sub">Shipping and automating</div>
+          <div class="chips"><span class="chip">Docker</span><span class="chip">docker-compose</span><span class="chip">GitHub Actions</span><span class="chip">GHCR</span><span class="chip">AWS S3</span><span class="chip">IAM</span><span class="chip">WSL2</span></div></div></div>
+        <div class="lg"><span class="sw" style="--l:var(--l-soil)"></span><div><h3>Analytics &amp; BI</h3><div class="sub">Turning data into answers</div>
+          <div class="chips"><span class="chip">SQL (MySQL, SQL Server)</span><span class="chip">Power BI &amp; DAX</span><span class="chip">Tableau</span><span class="chip">Excel</span><span class="chip">Pandas</span><span class="chip">Streamlit</span></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="layer ign contact" data-layer="Basement &middot; Contact">
+  <div class="wrap rv">
+    <div class="tag">Log 04 &middot; Basement contact</div>
+    <h2>Let's make <em>contact</em>.</h2>
+    <p>Open to geospatial, data analyst and data engineering roles. Email is quickest, LinkedIn works too.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://mail.google.com/mail/?view=cm&amp;to=Ajayikingadebayo@gmail.com" target="_blank" rel="noopener">Email me</a>
+      <a class="btn" href="https://www.linkedin.com/in/a-adebayoj/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/jims01" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="assets/cv.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+    </div>
+    <div class="emailbox" id="emailbox">Ajayikingadebayo@gmail.com</div>
+  </div>
+</section>
+<div class="eoh mono">
+  <div class="wrap"><span class="td">TD 120 m &middot; END OF HOLE</span><span>&copy; 2026 Adebayo Ajayi &middot; Newcastle upon Tyne, UK</span></div>
 </div>
-
-    <div class="project">
-    <div class="project-meta mono">
-      GEOSPATIAL · CAPSTONE
-      <span class="stat">33 GP surgeries · 26 wards</span>
-    </div>
-    <div>
-      <h3>Healthcare Accessibility by Ward — Newcastle</h3>
-      <p>Mapped GP coverage across Newcastle by combining OpenStreetMap surgery locations with ONS ward boundaries and 2021 Census population data, using 1km service buffers to calculate GPs-per-10,000 residents by ward. Identified Benwell &amp; Scotswood as the most underserved area in the city.</p>
-      <div class="tags">
-        <span class="tag">Python</span>
-        <span class="tag">GeoPandas</span>
-        <span class="tag">osmnx</span>
-        <span class="tag">QGIS</span>
-        <span class="tag">PostGIS</span>
-      </div>
-      <a class="repo-link" href="https://github.com/jims01/Healthcare-Accessibility" target="_blank" rel="noopener">View repository →</a>
-    </div>
-  </div>
-
-  <div class="project">
-    <div class="project-meta mono">
-      GEOSPATIAL · LIVE DASHBOARD
-      <span class="stat">Deployed on Streamlit Cloud</span>
-    </div>
-    <div>
-      <h3>GP Accessibility Dashboard — Interactive</h3>
-      <p>Deployed the Newcastle healthcare accessibility analysis as a live, interactive web app — a ward-level explorer with KPI summary metrics and a dynamic choropleth map that highlights the selected ward. Built to turn a static analysis into a tool a non-technical user can actually click through.</p>
-      <div class="tags">
-        <span class="tag">Streamlit</span>
-        <span class="tag">Python</span>
-        <span class="tag">GeoPandas</span>
-        <span class="tag">Deployment</span>
-      </div>
-      <a class="repo-link" href="https://newcastlegpdashboard-hrw7vvyvfqvulpuzicwups.streamlit.app" target="_blank" rel="noopener">Open live app →</a>
-      &nbsp;&nbsp;
-      <a class="repo-link" href="https://github.com/jims01/newcastle_gp_dashboard" target="_blank" rel="noopener">View repository →</a>
-    </div>
-  </div>
-
-  <div class="project">
-    <div class="project-meta mono">
-      GEOSPATIAL · RISK ANALYSIS
-      <span class="stat">26 wards · 3 metrics</span>
-    </div>
-    <div>
-      <h3>Flood Risk Exposure by Ward — Newcastle</h3>
-      <p>Overlaid Environment Agency Flood Zone 2/3 data with ward boundaries and Census 2021 population to compute three complementary risk metrics per ward: proportional exposure, absolute flood zone area, and risk relative to population. Identified Parklands as the highest-risk ward across all three measures, and surfaced how absolute and proportional risk can diverge sharply between wards of different sizes.</p>
-      <div class="tags">
-        <span class="tag">Python</span>
-        <span class="tag">GeoPandas</span>
-        <span class="tag">Geometric Overlay</span>
-        <span class="tag">QGIS</span>
-      </div>
-      <a class="repo-link" href="https://github.com/jims01/Flood-Risk-Analysis" target="_blank" rel="noopener">View repository →</a>
-    </div>
-  </div>
-
-  <div class="project">
-    <div class="project-meta mono">
-      GEOSPATIAL · GIS
-      <span class="stat">2012 – 2022</span>
-    </div>
-    <div>
-      <h3>Wildfire-Impacted Areas — California</h3>
-      <p>Analyzed and mapped a decade of wildfire impact across California counties in ArcGIS Pro, built while completing GIS coursework with UC Davis. An early step into spatial analysis, ahead of the open-source Python/QGIS stack used in later work.</p>
-      <div class="tags">
-        <span class="tag">ArcGIS Pro</span>
-        <span class="tag">Spatial Analysis</span>
-      </div>
-      <a class="repo-link" href="https://github.com/jims01/Wildfire-Impacted-Areas-in-CA-2012-2022-" target="_blank" rel="noopener">View repository →</a>
-    </div>
-  </div>
-
-  <div class="project">
-    <div class="project-meta mono">
-      DATA CLEANING · SQL
-      <span class="stat">Global layoffs dataset</span>
-    </div>
-    <div>
-      <h3>Staff Analysis, 2020–2023</h3>
-      <p>Cleaned and standardized a global layoffs dataset in SQL - deduplication, null handling, and type correction — to prepare it for downstream trend analysis on workforce reductions by industry and year.</p>
-      <div class="tags">
-        <span class="tag">SQL</span>
-        <span class="tag">Data Cleaning</span>
-      </div>
-      <a class="repo-link" href="https://github.com/jims01/Staff-Analysis-2020-2023-" target="_blank" rel="noopener">View repository →</a>
-    </div>
-  </div>
-
-  <div class="project">
-    <div class="project-meta mono">
-      DASHBOARD · EXCEL
-      <span class="stat">Survey analysis</span>
-    </div>
-    <div>
-      <h3>Data Professionals Survey</h3>
-      <p>Built an Excel dashboard from a data professionals survey — pivot tables and charts covering salary by role, tool and language preferences, and job satisfaction across the profession.</p>
-      <div class="tags">
-        <span class="tag">Excel</span>
-        <span class="tag">Pivot Tables</span>
-      </div>
-      <a class="repo-link" href="https://github.com/jims01/Data-Professionals-Survey" target="_blank" rel="noopener">View repository →</a>
-    </div>
-  </div>
-</section>
-
-<section id="skills">
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Skills</h2>
-    </div>
-    <div class="skill-groups">
-      <div class="skill-group">
-        <h4>Analysis &amp; Visualization</h4>
-        <ul>
-          <li>SQL (SQL Server, MySQL)</li>
-          <li>Power BI</li>
-          <li>Tableau</li>
-          <li>Excel</li>
-          <li>Python — Pandas, NumPy</li>
-        </ul>
-      </div>
-      <div class="skill-group">
-        <h4>Geospatial</h4>
-        <ul>
-          <li>GeoPandas, osmnx</li>
-          <li>QGIS</li>
-          <li>ArcGIS Pro</li>
-          <li>PostGIS</li>
-        </ul>
-      </div>
-      <div class="skill-group">
-        <h4>Other</h4>
-        <ul>
-          <li>Web scraping — BeautifulSoup</li>
-          <li>Data cleaning</li>
-          <li>Dashboard development</li>
-        </ul>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="about">
-  <div class="wrap about">
-    <div>
-      <h2 style="margin-bottom:18px;">About</h2>
-      <p>I started in geology, a First Class Honours degree in Geology &amp; Mineral Science, plus a GIS internship at StrongFoot Geophysical Services before moving into data analytics. Rather than leaving that background behind, I've built on it: geospatial data science lets me apply the spatial reasoning from geology to the kind of location-based questions that turn up in public health, infrastructure, and environmental data.</p>
-      <p>CompTIA Data+ certified, and currently deepening that specialization through applied projects from ONS ward-level health accessibility mapping to earlier ArcGIS Pro coursework with UC Davis.</p>
-    </div>
-    <div class="field-notes mono">
-      <div class="fn-title">FIELD NOTES</div>
-      <div class="fn-row"><span class="k">Degree</span><span class="v">BSc Geology &amp; Mineral Science</span></div>
-      <div class="fn-row"><span class="k">Class</span><span class="v">First Class Honours</span></div>
-      <div class="fn-row"><span class="k">Institution</span><span class="v">Kwara State University, Nigeria</span></div>
-      <div class="fn-row"><span class="k">Years</span><span class="v">2016 – 2021</span></div>
-      <div class="fn-row"><span class="k">Certification</span><span class="v">CompTIA Data+</span></div>
-      <div class="fn-row"><span class="k">Based in</span><span class="v">Newcastle, UK</span></div>
-    </div>
-  </div>
-</section>
-
-<footer id="contact">
-  <div class="wrap">
-    <h2>Let's talk data.</h2>
-    <p>Open to Data Analyst and geospatial focused roles. The fastest way to reach me is LinkedIn or email.</p>
-    <div class="contact-links">
-      <a class="btn btn-primary" href="mailto:Ajayikingadebayo@gmail.com">Email me</a>
-      <a class="btn btn-ghost" href="https://www.linkedin.com/in/a-adebayoj/" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="btn btn-ghost" href="https://github.com/jims01" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn btn-ghost" href="assets/cv.pdf" target="_blank" rel="noopener">CV (PDF)</a>
-    </div>
-    <div class="email-visible mono" id="email-visible">Ajayikingadebayo@gmail.com</div>
-    <div class="foot-bottom">
-      <span>Adebayo Ajayi — Newcastle upon Tyne, UK</span>
-      <span class="mono">jims01/Adebayo.github.io</span>
-    </div>
-  </div>
-</footer>
-
 <script>
-  var emailEl = document.getElementById('email-visible');
-  if (emailEl) {
-    emailEl.addEventListener('click', function(){
-      var text = emailEl.textContent.trim();
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(text).then(function(){
-          emailEl.classList.add('copied');
-          setTimeout(function(){ emailEl.classList.remove('copied'); }, 1800);
-        });
-      }
-    });
-  }
-</script>
+document.documentElement.classList.add('js');
+(function(){
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+    rv.forEach(function(e){io.observe(e)});
+    setTimeout(function(){rv.forEach(function(e){e.classList.add('in')})},2500);
+  } else { rv.forEach(function(e){e.classList.add('in')}); }
 
+  var TD=120, mark=document.getElementById('rmark'), rd=document.getElementById('rdepth'),
+      nd=document.getElementById('navdepth'), ruler=document.getElementById('ruler'),
+      layers=[].slice.call(document.querySelectorAll('[data-layer]')), tick=false;
+  function pad(n){n=String(n);while(n.length<3)n='0'+n;return n}
+  function update(){
+    tick=false;
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    var p=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+    var d=Math.round(p*TD);
+    var name=layers.length?layers[0].getAttribute('data-layer'):'';
+    layers.forEach(function(l){if(l.getBoundingClientRect().top<window.innerHeight*.45)name=l.getAttribute('data-layer')});
+    if(nd)nd.textContent='DEPTH '+pad(d)+' m · '+name;
+    if(rd)rd.textContent=pad(d)+' m';
+    if(mark&&ruler){mark.style.top=(p*(ruler.clientHeight-14))+'px'}
+  }
+  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(update)}},{passive:true});
+  window.addEventListener('resize',update);
+  update();
+
+  var box=document.getElementById('emailbox');
+  if(box){box.addEventListener('click',function(){
+    var t=box.textContent.trim();
+    if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){box.classList.add('copied');setTimeout(function(){box.classList.remove('copied')},1800)})}
+  })}
+})();
+</script>
 </body>
 </html>

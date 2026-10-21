@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Newcastle GP Accessibility Dashboard | Adebayo Ajayi</title>
+<meta name="description" content="The same analysis, turned into a live tool: pick a ward, see its KPIs, and watch it highlight on the map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="minicore"></span><span class="nm">Adebayo Ajayi</span></a>
+    <span id="navdepth" class="mono">DEPTH 000 m</span>
+    <ul class="nav-links">
+      <li><a href="index.html#log">Log</a></li>
+      <li><a href="index.html#cores">Cores</a></li>
+      <li><a href="index.html#legend">Legend</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+<div id="ruler" aria-hidden="true"><div class="rail"></div><div id="rmark"><i></i><span id="rdepth">000 m</span></div></div>
+
+<header class="rhead" data-layer="Core report S-02" style="--lith:var(--l-sand)">
+  <div class="wrap">
+    <a class="crumb" href="index.html#cores">&larr; back to the log</a>
+    <div class="rgrid">
+      <div>
+        <span class="id mono">CORE REPORT &middot; S-02 &middot; SANDSTONE</span>
+        <h1>Newcastle GP Accessibility Dashboard</h1>
+        <p class="sum2">The same analysis, turned into a live tool: pick a ward, see its KPIs, and watch it highlight on the map.</p>
+        <div class="cta"><a class="btn primary" href="https://newcastlegpdashboard-hrw7vvyvfqvulpuzicwups.streamlit.app" target="_blank" rel="noopener">Open live app</a><a class="btn" href="https://github.com/jims01/newcastle_gp_dashboard" target="_blank" rel="noopener">View the code</a></div>
+      </div>
+      <table class="assay mono"><caption>ASSAY RESULTS &middot; S-02</caption><tr><th>Type</th><td>Deployed web app</td></tr><tr><th>Hosting</th><td>Streamlit Community Cloud</td></tr><tr><th>Interaction</th><td>Ward dropdown + live map</td></tr><tr><th>Built on</th><td>S-01 analysis</td></tr></table>
+    </div>
+  </div>
+</header>
+<main class="rbody" style="--lith:var(--l-sand)"><div class="wrap">
+<div class="entry rv"><div class="no">LOG 01</div><div><h2>The idea</h2><p>A static map answers one question. A dashboard lets a non-technical reader ask their own: how does <em>my</em> ward compare? I rebuilt the accessibility analysis as an interactive app so the result is explorable rather than just presented.</p></div></div>
+<div class="entry rv"><div class="no">LOG 02</div><div><h2>What it does</h2><ul><li><strong>KPI metrics</strong> summarising accessibility across the city.</li><li><strong>Ward explorer</strong>: a dropdown to select any ward.</li><li><strong>Live map</strong> that highlights the selected ward and updates instantly.</li></ul></div></div>
+<figure class="shot rv"><img src="assets/img/dashboard.png" alt="Streamlit dashboard showing KPI metrics and the ward map" loading="lazy" onerror="this.closest('figure').remove()"><figcaption>Streamlit dashboard showing KPI metrics and the ward map</figcaption></figure>
+<div class="entry rv"><div class="no">LOG 03</div><div><h2>How it was built</h2><ol><li>Reused the cleaned ward-level results from the core analysis.</li><li>Built the interface in Streamlit with an embedded folium map.</li><li>Pushed the repo to GitHub and deployed it on Streamlit Community Cloud, so it runs from a public link with no setup.</li></ol></div></div>
+<div class="entry rv"><div class="no">LOG 04</div><div><h2>Why it matters</h2><p>Shipping something other people can open and use is a different skill from running a notebook. This project covers the full path from analysis to a deployed product.</p></div></div>
+<div class="entry rv"><div class="no">STACK</div><div><p class="mono" style="font-size:14px;color:var(--ink)">Streamlit &middot; folium &middot; GeoPandas &middot; Python</p></div></div>
+<div class="rnav"><a class="btn" href="gp-accessibility.html">&larr; S-01 Healthcare Accessibility by Ward</a><a class="btn" href="flood-risk.html">S-03 Flood Risk Exposure by Ward &rarr;</a></div>
+</div></main>
+<div class="eoh mono">
+  <div class="wrap"><span class="td">TD 120 m &middot; END OF HOLE</span><span>&copy; 2026 Adebayo Ajayi &middot; Newcastle upon Tyne, UK</span></div>
+</div>
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var rv=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.1});
+    rv.forEach(function(e){io.observe(e)});
+    setTimeout(function(){rv.forEach(function(e){e.classList.add('in')})},2500);
+  } else { rv.forEach(function(e){e.classList.add('in')}); }
+
+  var TD=120, mark=document.getElementById('rmark'), rd=document.getElementById('rdepth'),
+      nd=document.getElementById('navdepth'), ruler=document.getElementById('ruler'),
+      layers=[].slice.call(document.querySelectorAll('[data-layer]')), tick=false;
+  function pad(n){n=String(n);while(n.length<3)n='0'+n;return n}
+  function update(){
+    tick=false;
+    var max=document.documentElement.scrollHeight-window.innerHeight;
+    var p=max>0?Math.min(1,Math.max(0,window.scrollY/max)):0;
+    var d=Math.round(p*TD);
+    var name=layers.length?layers[0].getAttribute('data-layer'):'';
+    layers.forEach(function(l){if(l.getBoundingClientRect().top<window.innerHeight*.45)name=l.getAttribute('data-layer')});
+    if(nd)nd.textContent='DEPTH '+pad(d)+' m · '+name;
+    if(rd)rd.textContent=pad(d)+' m';
+    if(mark&&ruler){mark.style.top=(p*(ruler.clientHeight-14))+'px'}
+  }
+  window.addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(update)}},{passive:true});
+  window.addEventListener('resize',update);
+  update();
+
+  var box=document.getElementById('emailbox');
+  if(box){box.addEventListener('click',function(){
+    var t=box.textContent.trim();
+    if(navigator.clipboard){navigator.clipboard.writeText(t).then(function(){box.classList.add('copied');setTimeout(function(){box.classList.remove('copied')},1800)})}
+  })}
+})();
+</script>
+</body>
+</html>
