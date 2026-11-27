@@ -291,6 +291,8 @@
 
   .project a.repo-link:hover{ border-color: var(--ochre); }
 
+  .project a.repo-link + a.repo-link{ margin-left: 18px; }
+
   @media (max-width: 640px){
     .project{ grid-template-columns: 1fr; gap: 14px; }
   }
@@ -470,7 +472,26 @@
   <div class="wrap">
     <div class="section-head">
       <h2>Selected work</h2>
-      <div class="tally mono">4 of 10 projects</div>
+      <div class="tally mono">8 selected projects</div>
+    </div>
+  </div>
+
+  <div class="project">
+    <div class="project-meta mono">
+      GEOSPATIAL · WEB APP
+      <span class="stat">Live · interactive map</span>
+    </div>
+    <div>
+      <h3>Newcastle GP Accessibility Dashboard</h3>
+      <p>An interactive web app version of the GP accessibility analysis. It shows KPI metrics, lets you pick any ward from a dropdown, and highlights the selected ward on the map in real time. Deployed on Streamlit Community Cloud, so anyone can explore the results without running any code.</p>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">Streamlit</span>
+        <span class="tag">GeoPandas</span>
+        <span class="tag">Folium</span>
+      </div>
+      <a class="repo-link" href="https://newcastlegpdashboard-hrw7vvyvfqvulpuzicwups.streamlit.app" target="_blank" rel="noopener">Open live app →</a>
+      <a class="repo-link" href="https://github.com/jims01/newcastle_gp_dashboard" target="_blank" rel="noopener">View repository →</a>
     </div>
   </div>
 
@@ -490,6 +511,61 @@
         <span class="tag">PostGIS</span>
       </div>
       <a class="repo-link" href="https://github.com/jims01/Healthcare-Accessibility" target="_blank" rel="noopener">View repository →</a>
+    </div>
+  </div>
+
+  <div class="project">
+    <div class="project-meta mono">
+      GEOSPATIAL · FLOOD RISK
+      <span class="stat">Flood Zones 2 and 3</span>
+    </div>
+    <div>
+      <h3>Flood Risk Exposure — Newcastle</h3>
+      <p>Overlaid Environment Agency Flood Zone 2 and 3 data with Newcastle ward boundaries and population figures, then calculated three exposure metrics per ward to identify the areas with the highest flood risk exposure.</p>
+      <div class="tags">
+        <span class="tag">Python</span>
+        <span class="tag">GeoPandas</span>
+        <span class="tag">QGIS</span>
+        <span class="tag">Environment Agency open data</span>
+      </div>
+      <a class="repo-link" href="https://github.com/jims01/Flood-Risk-Analysis" target="_blank" rel="noopener">View repository →</a>
+    </div>
+  </div>
+
+  <div class="project">
+    <div class="project-meta mono">
+      SQL · POWER BI
+      <span class="stat">~685,000 records · 12 authorities</span>
+    </div>
+    <div>
+      <h3>Crime in the North East</h3>
+      <p>Loaded about 685,000 police.uk crime records into SQL Server, removed duplicate records under a documented rule, and joined the data to Census 2021 population to compare crime rates per 1,000 residents across 12 local authorities. Built a Power BI dashboard with DAX measures checked against SQL results, and documented a data gap in one police force's records.</p>
+      <div class="tags">
+        <span class="tag">SQL Server</span>
+        <span class="tag">Python</span>
+        <span class="tag">Power BI</span>
+        <span class="tag">DAX</span>
+      </div>
+      <a class="repo-link" href="https://github.com/jims01/North-East-Crime-Analysis" target="_blank" rel="noopener">View repository →</a>
+    </div>
+  </div>
+
+  <div class="project">
+    <div class="project-meta mono">
+      DATA ENGINEERING
+      <span class="stat">Airflow · SCD Type 2 · CI/CD</span>
+    </div>
+    <div>
+      <h3>GP Accessibility Pipeline</h3>
+      <p>An orchestrated pipeline that turns the GP accessibility analysis into a repeatable workflow. Apache Airflow, running in Docker, extracts GP and ward boundary data, loads PostGIS staging tables and maintains an SCD Type 2 dimension that keeps a history of changes. GitHub Actions builds and publishes the image to GitHub Container Registry.</p>
+      <div class="tags">
+        <span class="tag">Apache Airflow</span>
+        <span class="tag">Docker</span>
+        <span class="tag">PostGIS</span>
+        <span class="tag">GitHub Actions</span>
+        <span class="tag">AWS S3</span>
+      </div>
+      <a class="repo-link" href="https://github.com/jims01/Gp_accessibility_Airflow" target="_blank" rel="noopener">View repository →</a>
     </div>
   </div>
 
@@ -570,6 +646,8 @@
       <div class="skill-group">
         <h4>Other</h4>
         <ul>
+          <li>Streamlit web apps</li>
+          <li>Apache Airflow, Docker</li>
           <li>Web scraping — BeautifulSoup</li>
           <li>Data cleaning</li>
           <li>Dashboard development</li>
@@ -584,7 +662,7 @@
     <div>
       <h2 style="margin-bottom:18px;">About</h2>
       <p>I started in geology — a First Class Honours degree in Geology &amp; Mineral Science, plus a GIS internship at StrongFoot Geophysical Services — before moving into data analytics. Rather than leaving that background behind, I've built on it: geospatial data science lets me apply the spatial reasoning from geology to the kind of location-based questions that turn up in public health, infrastructure, and environmental data.</p>
-      <p>CompTIA Data+ certified, and currently deepening that specialization through applied projects — from ONS ward-level health accessibility mapping to earlier ArcGIS Pro coursework with UC Davis.</p>
+      <p>CompTIA Data+ certified, and currently deepening that specialization through applied projects — from ONS ward-level health accessibility mapping and flood exposure analysis to earlier ArcGIS Pro coursework with UC Davis.</p>
     </div>
     <div class="field-notes mono">
       <div class="fn-title">FIELD NOTES</div>
